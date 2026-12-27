@@ -1,0 +1,4 @@
+-r requirements.txt
+tffsmount==0.1.0
+kaitaistruct==0.11
+crcengine==0.4.0.post1

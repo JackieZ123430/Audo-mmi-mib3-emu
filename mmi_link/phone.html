@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MMI · 手机控制</title>
+<link rel="stylesheet" href="/mmi.css">
+<script src="/mmi.js" defer></script>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true"></span><h1>MMI <i>/</i> <b id="model">P3695</b></h1><div id="status" role="status">未配对</div></header>
+<section id="login">
+<div class="caption">奥迪 MIB3　 /　 本地模拟</div>
+<h2>连接车机</h2>
+<p id="note" aria-live="polite">在电脑车机窗口按 F2，扫描二维码或输入屏幕上的 8 位配对码。</p>
+<form id="pair"><label for="code">一次性配对码</label><div class="row">
+<input id="code" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="00000000" required>
+<button id="join" type="submit">连接</button></div></form>
+<p class="fine">配对仅在当前浏览器标签页有效。退出后请在电脑上重新配对。</p>
+</section>
+<section id="connected" hidden>
+<nav aria-label="屏幕"><div id="tabs"><button id="mmi" aria-pressed="true">车机</button><button id="cluster" aria-pressed="false">仪表</button></div>
+<button id="full" class="outline">全屏</button></nav>
+<div id="display">
+<canvas id="screen" width="1540" height="720" aria-label="MMI 实时画面"></canvas>
+<div id="veil">正在获取画面</div>
+<button id="exit" hidden>退出全屏</button>
+</div>
+<div class="line"><div id="link">正在连接仪表</div><span id="fps"></span></div>
+<div class="meters">
+<div><span>车速　km/h</span><strong id="speed">—</strong></div>
+<div><span>转速　rpm</span><strong id="rpm">—</strong></div>
+<div><span>驾驶模式</span><strong id="mode">—</strong></div>
+</div>
+<div id="shortcuts"><button id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3 22 11 M5 9V21H19V9"/></svg>主页</button><button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20V19H11M9 2 4 7 9 12"/></svg>返回</button></div>
+<div class="foot"><p id="hint">横屏操作更方便。轻触选择，左右滑动翻页。</p><button id="logout">断开配对</button></div>
+</section>
+</main>
+</body>
+</html>

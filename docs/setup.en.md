@@ -1,0 +1,53 @@
+# Local setup
+
+[Back to the README](../README.en.md) · [简体中文](setup.md)
+
+## Check an archive
+
+The read-only checker uses only the Python standard library. Quote paths containing spaces.
+
+```powershell
+python .\check_firmware.py "D:\Firmware\MPR3_ER_AU_P3695 8W0906961CJ.7z"
+```
+
+Exit code `0` means both size and SHA-256 match. Code `1` means a mismatch. Code `2` means cancellation or a file error.
+
+## Existing assets
+
+Keep assets outside the repository and preserve this layout.
+
+```text
+P3695/
+├── opt/hmi/ui/app/index.html
+└── ui/
+    ├── decorators/
+    ├── esel/
+    ├── i18n/
+    └── icons/
+```
+
+Run PowerShell in the project directory. Replace the sample path with your own.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:MIB3_ASSETS = "D:\Firmware\P3695"
+.\start-Q7.cmd
+```
+
+For an original archive, `Setup.cmd` installs extra dependencies and verifies the whole file and both partitions. The importer uses the read-only [tffsmount](https://github.com/NetherlandsForensicInstitute/tffsmount) interface and skips encrypted entries. For a custom 7-Zip installation, point `MIB3_7Z` to `7z.exe`.
+
+## Connections
+
+- **Phone** — Set `$env:MIB3_LAN = "your-private-IPv4/prefix"` in the same PowerShell session before running `.\start-Q7.cmd`. This requires a DHCP-assigned private IPv4 address with prefix length 24 through 30. Use HTTPS port `8743` on a trusted LAN only.
+- **Pairing** — Press F2 on the PC. On the same LAN, scan the QR code or enter the one-time code. If your phone requires a trusted certificate, use only your own public root certificate in `.local` after comparing its SHA-256 with F2. Codes expire after five minutes. Sessions last up to eight hours. F2 can revoke access. Keep QR codes, private keys and runtime files private.
+- **Simulated cluster** — The optional AU651 0262 desktop service runs separately. Point `MIB3_CLUSTER_DIR` to its runtime directory containing `service.json` and `pairing.json`. The adapter checks the process listening on `127.0.0.1:8262` and the pairing state. Leave this variable unset for standalone operation. The internal SOME/IP link uses a project-specific service ID and mutual TLS.
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe mmi.py --car 53600 --test
+```
+
+UI tests require local assets. Use `53600` for Q7 4M or `58100` for A6 C8. Logs, screenshots, certificates and preferences stay under the ignored `.local` directory.
