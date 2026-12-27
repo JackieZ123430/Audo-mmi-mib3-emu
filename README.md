@@ -2,11 +2,36 @@
 
 简体中文 · [English](README.en.md) · [配置与运行](docs/setup.md) · [界面截图](#界面截图) · [AGPLv3](LICENSE)
 
+**[下载 Windows x64 单文件 EXE · v1.0.0 · 426 MiB](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu.exe)**　[发布说明](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/tag/v1.0.0) · [SHA-256](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/SHA256SUMS.txt) · [桌面版源码](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu-v1.0.0-desktop-source.zip)
+
+EXE 已内置 P3695 界面和运行库，无需安装 Python 或另行导入固件。双击进入 Q7 4M 中文主页，按 **F6** 切换 A6 C8。桌面版保留本机模拟仪表联动，已移除手机控制和局域网监听。
+
 **在 Windows 上直接运行 Audi MIB3 P3695 的 Angular 车机界面。** 同一套程序可加载 A6 C8 和 Q7 4M 两种车型配置。Qt WebEngine 执行原包里的 JavaScript、路由和组件。本项目提供它们依赖的车辆状态、媒体播放、配置存储与模拟仪表连接。
 
 最能看出各层分工的是一次驾驶模式切换。点击“动态”时，原有组件更新当前配置，本地适配器读出 `dynamic_sport`，将它编码为一个字节 `03`。连接 AU651 模拟仪表后，仪表必须再发回一笔模式为 `3` 的新状态，这次写入才算成功。[直接看报文](#一笔驾驶模式写入)
 
 [![MIB3 中文主页，电台、媒体、电话、导航、车辆、收藏、设置和帮助](docs/screenshots/home.png)](docs/screenshots/home.png)
+
+## 版本区别
+
+| 文件 | 包含内容 | 所需资源 |
+| --- | --- | --- |
+| [Windows x64 单文件 EXE](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu.exe) | P3695 界面、本地服务、Qt 和 Python 运行库 | 首次运行约需 670 MiB 用户缓存空间 |
+| [桌面版源码包](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu-v1.0.0-desktop-source.zip) | 对应 EXE 的车机源码、C# 启动器、打包脚本和测试 | 可复用已校验的 EXE 内置资源，或使用已导入的 P3695 目录和三段本地 WAV |
+| [仓库源码](docs/setup.md) | 保留可选手机控制的 Python 开发版 | Python 依赖和有权使用的原始升级包，或已导入的界面资源 |
+
+<details>
+<summary>核对 v1.0.0 Windows EXE 的 SHA-256</summary>
+
+文件大小为 **446,848,000 字节**，未做 Authenticode 签名。以下摘要与 [Release 校验文件](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/SHA256SUMS.txt) 一致。
+
+```text
+1ea7128273dc476e631e76bd5db7e28c523a835be17f15d122778ed3847dbfe4
+```
+
+仓库中的 [SHA256SUMS](SHA256SUMS) 对应原始固件 7z 文件。两者的[校验方法](docs/setup.md#桌面发行版)已分开说明。
+
+</details>
 
 ## 模拟范围
 
@@ -47,7 +72,7 @@ d0f60633a09eea41d3affcfadd9ba613fe95b436f31f8cf68a271d771e21f1ed
 
 [导入器](import_firmware.py#L15-L87)把 `.swup` 内偏移 128 字节的位置映射为 TFFS 的逻辑零点。文件系统读逻辑位置 `n`，底层文件读 `n + 128`。核对分区 SHA-256 时仍覆盖**整个文件**，包括前 128 字节。程序只读遍历允许的目录，跳过加密条目，解析间接节点后再检查一次加密标志。
 
-[导入流程](import_firmware.py#L100-L126)先核对整包和两个分区，再检查导出文件大小及数量。全部通过后，临时目录才会改名为 `P3695`。已有资源走[启动前检查](preflight.py#L10-L35)，抽查入口、主程序、依赖包、车辆模块及中文语言包共五项指纹。两种检查的覆盖范围不同。
+仓库开发版的[导入流程](import_firmware.py#L100-L126)先核对整包和两个分区，再检查导出文件大小及数量。全部通过后，临时目录才会改名为 `P3695`。已有资源走[启动前检查](preflight.py#L10-L35)，抽查入口、主程序、依赖包、车辆模块及中文语言包共五项指纹。两种检查的覆盖范围不同。
 
 ### 本地 URL 如何找到文件
 
@@ -135,7 +160,7 @@ Chromium 的 `loadFinished` 可能早于组件初始化。程序在 [`readiness`
 - **媒体**　[`audio.js`](mmi_link/audio.js#L14-L27)经 QWebChannel 只传曲目索引、播放状态与可选跳转时间。[Python 播放器](mmi_link/audio.py#L87-L115)校验索引和时间范围，从本机已枚举的列表选择文件。`QMediaPlayer` 再把位置、时长、错误和结束事件传回 [`mmiPlayback.sync`](mmi_link/services.js#L139-L184)，界面上的进度来自播放器。
 - **偏好**　[`Store`](mmi_link/preferences.py)按车型分开保存设置，限制键名、取值和读入大小。有效变更先写 `.part`，再用 `os.replace` 替换目标文件。页面携带本次加载的标识，旧页面的延迟保存不会写进新页面的配置。支持的字段见[本地设置绑定](mmi_link/services.js#L394-L444)。
 
-## 源码版的可选手机通道
+## 仓库开发版的可选手机通道
 
 手机端显示同一个车机视图。默认未指定 `MIB3_LAN` 时，不启动局域网监听。启用后，[网关](mmi_link/gateway.py#L107-L149)限制客户端子网、Host 和 Origin，HTTPS 页面与 WSS 画面使用同一来源。一次性配对码有效 5 分钟，成功后作废，当前进程中的会话最长保留 8 小时。撤销配对会使已有会话失效。
 
@@ -158,7 +183,7 @@ Chromium 的 `loadFinished` 可能早于组件初始化。程序在 [`readiness`
 | [![本地音频播放](docs/screenshots/media.png)](docs/screenshots/media.png) | [![模拟电台 · FM 93.4](docs/screenshots/radio.png)](docs/screenshots/radio.png) |
 
 <details>
-<summary>手机控制 · 查看竖屏网页</summary>
+<summary>仅仓库开发版 · 手机控制网页</summary>
 
 以下两张截图来自电脑上的手机尺寸浏览器，分别展示驾驶模式和媒体列表。
 
@@ -171,4 +196,4 @@ Chromium 的 `loadFinished` 可能早于组件初始化。程序在 [`readiness`
 
 ## 许可与资源
 
-本项目原创代码采用 [GNU Affero General Public License v3.0](LICENSE)（`AGPL-3.0-only`）。仓库提供源码、校验值和运行截图。原厂升级包、界面程序与素材由使用者自行准备，相关商标和截图中展示的第三方内容归各自权利人所有。项目与 Audi AG 无隶属关系。
+本项目原创代码采用 [GNU Affero General Public License v3.0](LICENSE)（`AGPL-3.0-only`）。仓库提供源码、校验值和运行截图。桌面发行版已内置运行所需的原厂界面资源，仓库开发版需自行导入。原厂程序、界面素材、商标和第三方组件的权利归各自权利人所有。项目与 Audi AG 无隶属关系。

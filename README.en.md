@@ -2,11 +2,36 @@
 
 [简体中文](README.md) · English · [Setup and controls](docs/setup.en.md) · [Screenshots](#screenshots) · [AGPLv3](LICENSE)
 
+**[Download the Windows x64 EXE · v1.0.0 · 426 MiB](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu.exe)** · [Release notes](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/tag/v1.0.0) · [SHA-256](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/SHA256SUMS.txt) · [Desktop build source](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu-v1.0.0-desktop-source.zip)
+
+The single EXE includes the P3695 HMI and its runtime. Double-click to open the Chinese Q7 4M home screen. F6 switches to A6 C8. No separate firmware import or Python installation is required. The EXE supports a local desktop cluster and has no phone remote or LAN listener.
+
 **Run the Audi MIB3 P3695 Angular HMI on Windows.** The same application loads either the A6 C8 or Q7 4M configuration. Qt WebEngine executes the JavaScript, routes and components from the update. The project supplies vehicle state, media playback, settings storage and a bridge to an optional desktop cluster.
 
 One drive profile change illustrates the division of work. The original component selects Dynamic. An adapter reads `dynamic_sport` and encodes it as `03`. When an AU651 desktop cluster is connected, the bridge waits for a **new** state reporting mode `3` before acknowledging the write. [Jump to the wire example](#one-drive-profile-write).
 
 [![Chinese MIB3 home screen on Windows](docs/screenshots/home.png)](docs/screenshots/home.png)
+
+## Desktop release and repository source
+
+| Package | Contents | Inputs |
+| --- | --- | --- |
+| [Windows x64 executable](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu.exe) | P3695 HMI, local services, Qt and Python runtime | About 670 MiB for the per-user cache on first launch |
+| [Desktop build source](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/Audo-mmi-mib3-emu-v1.0.0-desktop-source.zip) | Desktop-only application, C# launcher, packaging scripts and tests | Reuse the verified release assets or supply an imported P3695 tree and three local WAV samples |
+| [Repository source](docs/setup.en.md) | Python development version with optional phone support | Python dependencies and an authorized P3695 archive or previously imported assets |
+
+<details>
+<summary>Verify the unsigned v1.0.0 Windows executable</summary>
+
+The file is **446,848,000 bytes**. Its SHA-256 is also available in the [release checksum file](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/releases/download/v1.0.0/SHA256SUMS.txt).
+
+```text
+1ea7128273dc476e631e76bd5db7e28c523a835be17f15d122778ed3847dbfe4
+```
+
+The [archive checksum](SHA256SUMS) below applies to the original firmware 7z file. See [verification steps](docs/setup.en.md#desktop-release).
+
+</details>
 
 ## What runs where
 
@@ -47,7 +72,7 @@ d0f60633a09eea41d3affcfadd9ba613fe95b436f31f8cf68a271d771e21f1ed
 
 The [partition reader](import_firmware.py#L15-L87) maps logical offset `n` in the second volume to file position `n + 128`. The partition hash still covers the entire member, including the first 128 bytes. Read-only traversal is limited to selected paths. It skips encrypted entries and checks the flag again after resolving indirect nodes.
 
-The [import path](import_firmware.py#L100-L126) verifies the full archive and both partition digests, checks file lengths and counts, then renames the staging directory to `P3695`. For **existing** assets, [preflight](preflight.py#L10-L35) checks five fingerprints covering the entry page, main bundle, vendor bundle, car module and Chinese strings. This narrower check leaves the rest of the asset tree unverified.
+For the repository version, the [import path](import_firmware.py#L100-L126) verifies the full archive and both partition digests, checks file lengths and counts, then renames the staging directory to `P3695`. For **existing** assets, [preflight](preflight.py#L10-L35) checks five fingerprints covering the entry page, main bundle, vendor bundle, car module and Chinese strings. This narrower check leaves the rest of the asset tree unverified.
 
 ### How a local URL resolves
 
@@ -135,7 +160,7 @@ The [protocol tests](tests/test_protocol.py) compare the bytes quoted in both RE
 - **Media.** [`audio.js`](mmi_link/audio.js#L14-L27) forwards a track index, playback state and optional seek time through QWebChannel. [Python](mmi_link/audio.py#L87-L115) validates the index and time, then resolves the file from a locally enumerated list. `QMediaPlayer` reports position, duration, errors and end-of-track events back to [`mmiPlayback.sync`](mmi_link/services.js#L139-L184). The player drives the progress display.
 - **Preferences.** [`Store`](mmi_link/preferences.py) uses a separate file per model and limits keys, accepted values and input size. Changes are written to a `.part` file and committed with `os.replace`. Saves carry a page identifier to reject stale callbacks after a reload. The [settings bindings](mmi_link/services.js#L394-L444) define the supported fields.
 
-## Optional phone channel in the source build
+## Optional phone channel in the repository version
 
 The phone shows the same view. The LAN listener stays off unless `MIB3_LAN` is configured. The [gateway](mmi_link/gateway.py#L107-L149) validates the subnet, Host and Origin. The HTTPS page and WSS stream share the same host. A pairing code expires in five minutes and becomes invalid on use. A process-local session lasts up to eight hours. Revocation invalidates existing sessions.
 
@@ -158,7 +183,7 @@ Select a screenshot to open the original. The audio example uses a local test fi
 | [![Local audio playback](docs/screenshots/media.png)](docs/screenshots/media.png) | [![Simulated radio · FM 93.4](docs/screenshots/radio.png)](docs/screenshots/radio.png) |
 
 <details>
-<summary>Phone controls · mobile browser preview</summary>
+<summary>Repository version only · phone controls</summary>
 
 Both views were captured in a mobile-sized browser on the PC.
 
@@ -171,4 +196,4 @@ Both views were captured in a mobile-sized browser on the PC.
 
 ## License and assets
 
-The original project code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). This repository contains source code, checksums and screenshots. Users supply their own firmware and HMI assets. Trademarks and third-party material visible in screenshots remain with their respective owners. This project is independent of Audi AG.
+The original project code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). This repository contains source code, checksums and screenshots. The desktop release bundles the HMI assets used at runtime. Importing a separate firmware archive is specific to the repository workflow. Trademarks and third-party material visible in screenshots remain with their respective owners. This project is independent of Audi AG.
