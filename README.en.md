@@ -1,8 +1,10 @@
 # Audo-mmi-mib3-emu
 
-[简体中文](README.md) · English
+[简体中文](README.md) · English　|　[Quick start](#quick-start) · [Screenshots](#screenshots)
 
-Run the Chinese Audi MIB3 interface on Windows with **A6 C8** and **Q7 4M** profiles. The interface is read from your own P3695 update archive. This repository contains the emulator source and verification tools.
+Run the Chinese Audi MIB3 interface on Windows with **A6 C8** and **Q7 4M** profiles. The interface is read from your own P3695 update archive. The repository includes source code, import tools and screenshots. Supply your own firmware.
+
+[![Chinese MIB3 home screen on Windows](docs/screenshots/home.png)](docs/screenshots/home.png)
 
 ## Verify the archive
 
@@ -36,6 +38,34 @@ The importer reads only unencrypted UI files and stores them in `MIB3-data/P3695
 | F2 | Pair a phone or revoke access |
 | F5 / F6 | Refresh / switch vehicle |
 | F7 / F11 | Select a local audio folder / full screen |
+
+## Screenshots
+
+Select a screenshot to open the original. The audio example uses a local test file.
+
+| A6 C8 · Dynamic | Q7 4M · Allroad |
+| :---: | :---: |
+| [![A6 C8 · Dynamic](docs/screenshots/a6-dynamic.png)](docs/screenshots/a6-dynamic.png) | [![Q7 4M · Allroad](docs/screenshots/q7-allroad.png)](docs/screenshots/q7-allroad.png) |
+
+| Driver’s seat · Wave massage | Ambient lighting · Maritime |
+| :---: | :---: |
+| [![Driver’s seat · Wave massage](docs/screenshots/seat-massage.png)](docs/screenshots/seat-massage.png) | [![Ambient lighting · Maritime](docs/screenshots/ambient-lighting.png)](docs/screenshots/ambient-lighting.png) |
+
+| Local audio playback | Simulated radio · FM 93.4 |
+| :---: | :---: |
+| [![Local audio playback](docs/screenshots/media.png)](docs/screenshots/media.png) | [![Simulated radio · FM 93.4](docs/screenshots/radio.png)](docs/screenshots/radio.png) |
+
+<details>
+<summary>Phone controls · mobile browser preview</summary>
+
+Both views were captured in a mobile-sized browser on the PC.
+
+<p align="center">
+  <a href="docs/screenshots/mobile-drive.png"><img src="docs/screenshots/mobile-drive.png" alt="Drive mode" width="235"></a>
+  <a href="docs/screenshots/mobile-media.png"><img src="docs/screenshots/mobile-media.png" alt="Media library" width="235"></a>
+</p>
+
+</details>
 
 ## Scope
 

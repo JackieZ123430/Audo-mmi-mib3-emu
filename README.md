@@ -1,8 +1,10 @@
 # Audo-mmi-mib3-emu
 
-简体中文 · [English](README.en.md)
+简体中文 · [English](README.en.md)　|　[快速启动](#快速启动) · [界面截图](#界面截图)
 
-在 Windows 上运行奥迪 MIB3 的中文车机界面，支持 **A6 C8** 和 **Q7 4M**。界面从你自己的 P3695 升级包读取。仓库只提供模拟器源码和校验工具。
+在 Windows 上运行奥迪 MIB3 的中文车机界面，支持 **A6 C8** 和 **Q7 4M**。界面从你自己的 P3695 升级包读取。仓库提供模拟器、导入工具和运行截图，固件由使用者自行准备。
+
+[![MIB3 中文主页，电台、媒体、电话、导航、车辆、收藏、设置和帮助](docs/screenshots/home.png)](docs/screenshots/home.png)
 
 ## 核对固件
 
@@ -36,6 +38,34 @@ d0f60633a09eea41d3affcfadd9ba613fe95b436f31f8cf68a271d771e21f1ed
 | F2 | 手机配对与撤销 |
 | F5 / F6 | 刷新界面 / 切换车型 |
 | F7 / F11 | 选择本地音频目录 / 全屏 |
+
+## 界面截图
+
+点击图片查看原图。播放器使用本机测试音频。
+
+| A6 C8 · 动态模式 | Q7 4M · 全路况模式 |
+| :---: | :---: |
+| [![A6 C8 · 动态模式](docs/screenshots/a6-dynamic.png)](docs/screenshots/a6-dynamic.png) | [![Q7 4M · 全路况模式](docs/screenshots/q7-allroad.png)](docs/screenshots/q7-allroad.png) |
+
+| 左侧座椅 · 波浪按摩 | 氛围灯 · 海滨风格 |
+| :---: | :---: |
+| [![左侧座椅 · 波浪按摩](docs/screenshots/seat-massage.png)](docs/screenshots/seat-massage.png) | [![氛围灯 · 海滨风格](docs/screenshots/ambient-lighting.png)](docs/screenshots/ambient-lighting.png) |
+
+| 本地音频播放 | 模拟电台 · FM 93.4 |
+| :---: | :---: |
+| [![本地音频播放](docs/screenshots/media.png)](docs/screenshots/media.png) | [![模拟电台 · FM 93.4](docs/screenshots/radio.png)](docs/screenshots/radio.png) |
+
+<details>
+<summary>手机控制 · 查看竖屏网页</summary>
+
+以下两张截图来自电脑上的手机尺寸浏览器，分别展示驾驶模式和媒体列表。
+
+<p align="center">
+  <a href="docs/screenshots/mobile-drive.png"><img src="docs/screenshots/mobile-drive.png" alt="手机网页驾驶模式" width="235"></a>
+  <a href="docs/screenshots/mobile-media.png"><img src="docs/screenshots/mobile-media.png" alt="手机网页媒体列表" width="235"></a>
+</p>
+
+</details>
 
 ## 功能范围
 

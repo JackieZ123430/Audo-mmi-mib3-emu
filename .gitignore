@@ -61,3 +61,6 @@ Data/
 *.exe
 *.dll
 *.whl
+
+# Reviewed README screenshots
+!/docs/screenshots/*.png
