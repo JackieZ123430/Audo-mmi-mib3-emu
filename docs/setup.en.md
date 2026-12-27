@@ -2,6 +2,22 @@
 
 [Back to the README](../README.en.md) · [简体中文](setup.md)
 
+## Quick start
+
+1. Install [Python 3.14](https://www.python.org/downloads/windows/) and [7-Zip](https://www.7-zip.org/) on 64-bit Windows. Make `python.exe` available on PATH and allow 4 GiB of temporary space.
+2. [Download the source ZIP](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/archive/refs/heads/main.zip) and extract it. Drag an authorized copy of the original archive onto `Setup.cmd`. Setup downloads Python dependencies on first use, then verifies and imports the archive locally.
+3. Double-click `start-Q7.cmd` or `start-A6.cmd`.
+
+The importer reads only unencrypted UI files and stores them in `MIB3-data/P3695` beside the repository. For existing assets, see [manual setup](#existing-assets).
+
+| Key | Action |
+| --- | --- |
+| F2 | Pair a phone or revoke access |
+| F5 / F6 | Refresh / switch vehicle |
+| F7 / F11 | Select a local audio folder / full screen |
+
+Drop the archive onto [Check-Firmware.cmd](../Check-Firmware.cmd) to compare the original 7z file against [SHA256SUMS](../SHA256SUMS).
+
 ## Check an archive
 
 The read-only checker uses only the Python standard library. Quote paths containing spaces.
@@ -44,6 +60,8 @@ For an original archive, `Setup.cmd` installs extra dependencies and verifies th
 - **Simulated cluster** — The optional AU651 0262 desktop service runs separately. Point `MIB3_CLUSTER_DIR` to its runtime directory containing `service.json` and `pairing.json`. The adapter checks the process listening on `127.0.0.1:8262` and the pairing state. Leave this variable unset for standalone operation. The internal SOME/IP link uses a project-specific service ID and mutual TLS.
 
 ## Tests
+
+The protocol tests use temporary certificates and loopback sockets. Only the UI test needs the firmware assets.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests

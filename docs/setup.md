@@ -2,6 +2,22 @@
 
 [返回首页](../README.md) · [English](setup.en.md)
 
+## 快速启动
+
+1. 在 Windows 64 位系统安装 [Python 3.14](https://www.python.org/downloads/windows/) 和 [7-Zip](https://www.7-zip.org/)。让 `python.exe` 在命令行可用，预留 4 GiB 临时空间。
+2. [下载源码 ZIP](https://github.com/JackieZ123430/Audo-mmi-mib3-emu/archive/refs/heads/main.zip) 并解压。把有权使用的原始固件拖到 `Setup.cmd` 上。首次安装会联网获取 Python 依赖，然后在本地校验、导入。
+3. 双击 `start-Q7.cmd` 或 `start-A6.cmd`。
+
+导入器只读取未加密的界面程序和资源，保存在仓库旁的 `MIB3-data/P3695`。已有资源时见[手动配置](#已经提取了资源)。
+
+| 快捷键 | 操作 |
+| --- | --- |
+| F2 | 手机配对与撤销 |
+| F5 / F6 | 刷新界面 / 切换车型 |
+| F7 / F11 | 选择本地音频目录 / 全屏 |
+
+核对原包可直接将文件拖到 [Check-Firmware.cmd](../Check-Firmware.cmd)。[样本校验值](../SHA256SUMS) 针对原始 7z 文件。
+
 ## 只核对升级包
 
 校验只用 Python 标准库，全程本地只读。命令行支持带空格的路径。
@@ -44,6 +60,8 @@ $env:MIB3_ASSETS = "D:\Firmware\P3695"
 - **模拟仪表**　仅支持另行运行的 AU651 0262 桌面服务。将 `MIB3_CLUSTER_DIR` 指向该服务的运行目录，内含 `service.json` 和 `pairing.json`。程序检查 `127.0.0.1:8262` 的监听进程和配对状态。未配置时独立运行。内部 SOME/IP 使用项目自定义服务号和双向 TLS。
 
 ## 自测
+
+协议测试使用临时证书和回环端口，不依赖固件或外部仪表。界面测试需要已导入的资源。
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests
